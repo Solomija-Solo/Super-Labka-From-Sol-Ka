@@ -1,0 +1,200 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "Wf5KrEb6vrkR"
+      },
+      "source": [
+        "# Робота 1.1"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "288\n",
+        "coef_a = float(input(\"Введіть коефіцієнт прямої A: \"))\n",
+        "coef_b = float(input(\"Введіть коефіцієнт прямої B: \"))\n",
+        "coef_c = float(input(\"Введіть коефіцієнт прямої C: \"))\n",
+        "\n",
+        "coord_x1 = float(input(\"Введіть координату 'x' точки M1 - x1: \"))\n",
+        "coord_y1 = float(input(\"Введіть координату 'y' точки M1 - y1: \"))\n",
+        "\n",
+        "coord_x2 = float(input(\"Введіть координату 'x' точки M2 - x2: \"))\n",
+        "coord_y2 = float(input(\"Введіть координату 'y' точки M2 - y2: \"))\n",
+        "\n",
+        "distance_d1 = ( abs(coef_a * coord_x1 + coef_b * coord_y1 + coef_c)\n",
+        "    / (coef_a**2 + coef_b**2) ** 0.5)\n",
+        "distance_d2 = ( abs(coef_a * coord_x2 + coef_b * coord_y2 + coef_c)\n",
+        "    / (coef_a**2 + coef_b**2) ** 0.5)\n",
+        "\n",
+        "print(\"Відстань d1 =\", distance_d1)\n",
+        "print(\"Відстань d2 =\", distance_d2)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ppYtdowp06_o",
+        "outputId": "b423577a-ae8b-42f3-8d77-bb05fbdeb110"
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Введіть коефіцієнт прямої A: 1\n",
+            "Введіть коефіцієнт прямої B: 2\n",
+            "Введіть коефіцієнт прямої C: 3\n",
+            "Введіть координату 'x' точки M1 - x1: 4\n",
+            "Введіть координату 'y' точки M1 - y1: 5\n",
+            "Введіть координату 'x' точки M2 - x2: 67\n",
+            "Введіть координату 'y' точки M2 - y2: 67\n",
+            "Відстань d1 = 7.602631123499284\n",
+            "Відстань d2 = 91.23157348199142\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "%%writefile distance_module.py\n",
+        "def find_distance(coef_a, coef_b, coef_c, coord_x1, coord_y1, coord_x2, coord_y2):\n",
+        "    \"\"\"Знаходить відстань від точок (x1, y1) і (x2, y2) до заданої прямої.\"\"\"\n",
+        "    distance_d1 = ( abs(coef_a * coord_x1 + coef_b * coord_y1 + coef_c)\n",
+        "        / (coef_a**2 + coef_b**2) ** 0.5)\n",
+        "    distance_d2 = ( abs(coef_a * coord_x2 + coef_b * coord_y2 + coef_c)\n",
+        "        / (coef_a**2 + coef_b**2) ** 0.5)\n",
+        "    return distance_d1, distance_d2"
+      ],
+      "metadata": {
+        "id": "FTAGFIlAraxm",
+        "outputId": "20b83f03-2f45-4b0c-8be4-9b973284764d",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "execution_count": 9,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Writing distance_module.py\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import distance_module\n",
+        "\n",
+        "help(distance_module.find_distance)\n",
+        "\n",
+        "d1, d2 = distance_module.find_distance(67, 67, -67, 67, -67, 67, 67)\n",
+        "print(\"Відстань d1 =\", d1)\n",
+        "print(\"Відстань d2 =\", d2)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "8VusmMv81Jsb",
+        "outputId": "64c2388a-d25a-478b-b8f1-fd1db7acaffa"
+      },
+      "execution_count": 15,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Help on function find_distance in module distance_module:\n",
+            "\n",
+            "find_distance(coef_a, coef_b, coef_c, coord_x1, coord_y1, coord_x2, coord_y2)\n",
+            "    Знаходить відстань від точок (x1, y1) і (x2, y2) до заданої прямої.\n",
+            "\n",
+            "Відстань d1 = 0.7071067811865476\n",
+            "Відстань d2 = 94.04520189781083\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [],
+      "metadata": {
+        "id": "_kQmRu12Y5YN"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# Розділ 2"
+      ],
+      "metadata": {
+        "id": "ieDQMF06Y5_r"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import math\n",
+        "\n",
+        "# 1. Введення значення x з клавіатури\n",
+        "x = float(input(\"Введіть значення x: \"))\n",
+        "\n",
+        "# 2. Перевірка умов та обчислення y\n",
+        "if x < -3:\n",
+        "    # Використовуємо abs(), щоб уникнути кореня з від'ємного числа (оскільки x < -3)\n",
+        "    y = x * math.sin(2 * x) + math.sqrt(abs(x + 2.5))\n",
+        "\n",
+        "elif -3 <= x <= 3:\n",
+        "    if x == 0:\n",
+        "        print(\"Помилка: при x = 0 вираз ln|2x| не існує (ділення на нуль / логарифм нуля).\")\n",
+        "        y = None\n",
+        "    else:\n",
+        "        y = 3 * math.asin(x / 3) - math.log(abs(2 * x))\n",
+        "\n",
+        "else:  # Виконується, коли x > 3\n",
+        "    y = math.sin(x) / (1.5 + math.exp(x))\n",
+        "\n",
+        "# 3. Виведення результату\n",
+        "if y is not None:\n",
+        "    print(f\"Результат: y = {y:.67f}\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "_-FMWp9yZCRN",
+        "outputId": "c1b71fd7-969a-4248-c9fb-ea7cbc043380"
+      },
+      "execution_count": 27,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Введіть значення x: 99\n",
+            "Результат: y = -0.0000000000000000000000000000000000000000001010419426292485682398567\n"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "colab": {
+      "toc_visible": true,
+      "provenance": []
+    },
+    "kernelspec": {
+      "display_name": "Python 3",
+      "name": "python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 0
+}
