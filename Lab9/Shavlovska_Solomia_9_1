@@ -8,6 +8,9 @@ coord_y1 = float(input("Введіть координату 'y' точки M1 - 
 coord_x2 = float(input("Введіть координату 'x' точки M2 - x2: "))
 coord_y2 = float(input("Введіть координату 'y' точки M2 - y2: "))
 
+if coef_a == 0 and coef_b == 0:
+    print("Помилка: A і B не можуть бути одночасно нульовими.")
+    raise SystemExit
 distance_d1 = ( abs(coef_a * coord_x1 + coef_b * coord_y1 + coef_c)
     / (coef_a**2 + coef_b**2) ** 0.5)
 distance_d2 = ( abs(coef_a * coord_x2 + coef_b * coord_y2 + coef_c)
