@@ -1,23 +1,23 @@
 import math
 
 # 1. Введення значення x з клавіатури
-x = float(input("Введіть значення x: "))
+x_value = float(input("Введіть значення x: "))
 
 # 2. Перевірка умов та обчислення y
-if x < -3:
+if x_value < -3:
     # Використовуємо abs(), щоб уникнути кореня з від'ємного числа (оскільки x < -3)
-    y = x * math.sin(2 * x) + math.sqrt(abs(x + 2.5))
+    y_value= x_value * math.sin(2 * x_value) + math.sqrt(abs(x_value + 2.5))
 
-elif -3 <= x <= 3:
-    if x == 0:
+elif -3 <= x_value <= 3:
+    if x_value == 0:
         print("Помилка: при x = 0 вираз ln|2x| не існує (ділення на нуль / логарифм нуля).")
-        y = None
+        y_value = None
     else:
-        y = 3 * math.asin(x / 3) - math.log(abs(2 * x))
+        y_value = 3 * math.asin(x_value / 3) - math.log(abs(2 * x_value))
 
 else:  # Виконується, коли x > 3
-    y = math.sin(x) / (1.5 + math.exp(x))
+    y_value = math.sin(x_value) / (1.5 + math.exp(x_value))
 
 # 3. Виведення результату
-if y is not None:
-    print(f"Результат: y = {y:.67f}")
+if y_value is not None:
+    print(f"Результат: y = {y_value:.67f}")
