@@ -1,0 +1,71 @@
+import time
+
+
+# Завдання 1: Непарні числа від 0 до 10
+def print_odd_numbers(start_limit: int = 0, end_limit: int = 10) -> None:
+    print(f"Завдання 1: Непарні числа від {start_limit} до {end_limit}:")
+    current_number = start_limit
+    while current_number <= end_limit:
+        if current_number % 2 != 0:
+            print(current_number, end=" ")
+        current_number += 1
+    print("\n")
+
+
+# Завдання 2: Парні числа від 0 до 20
+def print_even_numbers(start_limit: int = 0, end_limit: int = 20) -> None:
+    print(f"Завдання 2: Парні числа від {start_limit} до {end_limit}:")
+    current_number = start_limit
+    while current_number <= end_limit:
+        if current_number % 2 == 0:
+            print(current_number, end=" ")
+        current_number += 1
+    print("\n")
+
+
+# Завдання 3: Сума чисел до введення 0
+def calculate_sum_until_zero() -> None:
+    print("Завдання 3: Сума введених чисел:")
+    total_sum = 0.0
+    while True:
+        entered_number = float(input("Введіть число (для завершення введіть 0): "))
+        if entered_number == 0:
+            break
+        total_sum += entered_number
+    print(f"Загальна сума введених чисел: {total_sum}\n")
+
+
+# Завдання 4: Таймер зворотного відліку
+def run_countdown_timer() -> None:
+    print("Завдання 4: Таймер:")
+    remaining_seconds = int(input("Введіть кількість секунд: "))
+    while remaining_seconds > 0:
+        print(f"Залишилось {remaining_seconds} секунд")
+        time.sleep(1)
+        remaining_seconds -= 1
+    print("Час вийшов!\n")
+
+
+# Завдання 5: Обчислення функції
+def tabulate_function(
+    start_x: float = -0.5,
+    end_x: float = 0.5,
+    step_x: float = 0.1,
+    constant_b: float = 6.74,
+) -> None:
+    print("Завдання 5: Табулювання функції:")
+    current_x = start_x
+    epsilon = 1e-9
+
+    while current_x <= end_x + epsilon:
+        function_value = 0.8 * (10 ** -5) * ((current_x ** 3 + constant_b ** 3) ** (7 / 6))
+        print(f"x = {current_x:5.2f} | y = {function_value:.8f}")
+        current_x += step_x
+
+
+if __name__ == "__main__":
+    print_odd_numbers()
+    print_even_numbers()
+    calculate_sum_until_zero()
+    run_countdown_timer()
+    tabulate_function()
