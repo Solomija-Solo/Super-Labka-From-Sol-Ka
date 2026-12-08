@@ -51,5 +51,5 @@ if k == 0:
     print("Немає від'ємних елементів.")
 else:
     # Перевірка результатів
-    print(f"Кількість від'ємних елементів: {k}")
-    print(f"Від'ємні елементи: [ {' '.join([f'{val:.1f}' for val in filtered_elements])} ]")
+    print(f"Добуток від'ємних елементів: {product:.1f}")
+    print(f"Від'ємні елементи: [ {' '.join([f'{val:.1f}' for val in filtered_elements])} ]"
