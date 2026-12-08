@@ -1,9 +1,9 @@
 import math
 
 n_elements = 6
-arr = [0] * n_elements
-for i in range(len(arr) - 1, -1, -1):
-    arr[i] = i
-for i in range(0, len(arr)):
-    print(arr[i], end=" ")
+array = [0] * n_elements
+for index_i in range(len(array) - 1, -1, -1):
+    array[index_i] = index_i
+for index_i in range(0, len(array)):
+    print(array[index_i],  end=" ") 
 print()
