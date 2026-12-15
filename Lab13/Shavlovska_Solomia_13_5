@@ -1,11 +1,11 @@
 def get_wind_type(speed):
 # Приймає швидкість вітру (м/с) та повертає його тип відповідно до критеріїв.
 
-    if 1 <= speed and speed <=4:
+    if 1 <= speed < 5:
         return "слабкий вітер"
-    elif 5 <= speed and speed<=8: 
+    elif 5 <= speed < 9:
         return "помірний вітер"
-    elif 9 <= speed and speed<= 18:
+    elif 9 <= speed < 19:
         return "cильний вітер"
     elif speed >= 19:
         return "урган"
