@@ -1,13 +1,14 @@
 def rectangle_area(width, heigth):
     return width*heigth
+    
 
-try:
-  width=float(input("Введіть ширину прямокутника (додатнє число): "))
-  heigth=float(input("Введіть ширину прямокутника (додатнє число): "))
-  if width<=0 or heigth<=0:
-      print("Помилка: Уведено від'ємне число.")
-  else:
-      print(f"Площа прямокутника: {rectangle_area(width, heigth)}")
-except ValueError:
-    print("Помилка: Необхідно ввести число .")
-
+if __name__== "__main__":
+    try:
+        width=float(input("Введіть ширину прямокутника (додатнє число): "))
+        heigth=float(input("Введіть ширину прямокутника (додатнє число): "))
+        if width<=0 or heigth<=0:
+            print("Помилка: Уведено від'ємне число.")
+        else:
+            print(f"Площа прямокутника: {rectangle_area(width, heigth)}")
+    except ValueError:
+        print("Помилка: Необхідно ввести число .")
