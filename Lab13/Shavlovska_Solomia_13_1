@@ -1,0 +1,14 @@
+def is_even(number):
+  if number%2==0:
+    return True
+  else:
+    return False
+
+try:
+  number=int(input("Введіть ціле число: "))
+  if is_even(number):
+    print(f"Число {number} парне")
+  else:
+    print(f"Число {number} непарне")
+except ValueError:
+    print("Помилка: Необхідно ввести ціле число .")

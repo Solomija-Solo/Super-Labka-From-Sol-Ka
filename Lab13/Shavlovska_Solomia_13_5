@@ -1,0 +1,23 @@
+def get_wind_type(speed):
+# Приймає швидкість вітру (м/с) та повертає його тип відповідно до критеріїв.
+
+    if 1 <= speed and speed <=4:
+        return "слабкий вітер"
+    elif 5 <= speed and speed<=8: 
+        return "помірний вітер"
+    elif 9 <= speed and speed<= 18:
+        return "cильний вітер"
+    elif speed >= 19:
+        return "урган"
+    else:
+        return "невідомий тип вітру або штиль (< 1 м/с)"
+
+try:
+  speed=float(input("Введіть швидкість вітру (додатнє число): "))
+  
+  if  speed<0:
+      print("Помилка: Уведено від'ємне число.")
+  else:
+      print(f"Тип вітру: {get_wind_type(speed)}")
+except ValueError:
+    print("Помилка: Необхідно ввести число .")

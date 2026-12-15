@@ -1,0 +1,7 @@
+def count_words(sentence):
+    #за слово вважається послідовність символів не-пробілів, розділених пробілами
+    return len(sentence.split())
+    
+line=input("Уведіть речення: " )
+print(f"Кількість слів у уведеному рядку: {count_words(line)}")    
+print(line)

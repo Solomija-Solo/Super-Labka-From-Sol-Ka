@@ -1,0 +1,14 @@
+import math
+def power(base, exponent):
+    return math.pow(base, exponent)
+
+try:
+    
+    count_ex=int(input("Введіть, яку кількість чисел хочете піднести до степенів: "))
+    for _ in range (count_ex):
+        base=float(input("Введіть основу степеня: "))
+        exponent=float(input("Введіть показник степеня: "))
+    
+        print(f"Результат піднесення {base} до степеня {exponent}: {power(base, exponent)}")
+except ValueError:
+    print("Помилка: Необхідно ввести число .")
